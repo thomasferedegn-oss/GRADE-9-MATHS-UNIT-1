@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 9 Mathematics Unit 1 Interactive Assessment — YT Tutorial Center</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans Ethiopic for crisp Amharic rendering -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for clean UI icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        // Configure Tailwind theme fonts and brand palette
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Ethiopic', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styling for set notation, overbars, and smooth scrollbars */
+        .bar {
+            text-decoration: overline;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.45); }
+            50% { box-shadow: 0 0 0 8px rgba(79, 70, 229, 0); }
+        }
+        .narrator-active {
+            animation: pulseGlow 1.8s infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-brand-100 selection:text-brand-900">
+
+    <!-- Top Navigation / Brand Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <!-- YT Tutorial Center For Kids Logo Mark -->
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-700 via-indigo-700 to-amber-500 p-0.5 shadow-md shrink-0">
+                    <div class="w-full h-full rounded-[14px] bg-brand-900 flex items-center justify-center text-white font-extrabold text-base tracking-tight">
+                        YT
+                    </div>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-extrabold text-brand-900 tracking-tight leading-tight">
+                        YT TUTORIAL CENTER FOR KIDS
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-600 font-medium">
+                        Grade 9 Mathematics • Unit 1: Further on Sets <span class="hidden sm:inline text-rose-600 font-semibold ml-2">| Contact: 0938017837</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right Controls: British Female Narrator & Teacher Dashboard -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button id="toggleVoiceBtn" onclick="toggleVoiceAuto()" title="Toggle British Female Narrator Auto-Read" class="flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition">
+                    <i id="voiceIcon" class="fa-solid fa-volume-high"></i>
+                    <span id="voiceStatusText" class="hidden md:inline">UK Narrator: ON</span>
+                </button>
+                <button onclick="openTeacherModal()" class="flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 text-white hover:bg-slate-900 shadow-sm transition">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                    <span>Teacher Dashboard</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- Custom Toast Notification Box (No alert() / confirm()) -->
+        <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 flex items-start gap-3 transition-all">
+            <i id="toastIcon" class="fa-solid fa-circle-info text-brand-400 mt-0.5"></i>
+            <div class="text-sm flex-1" id="toastMessage"></div>
+            <button onclick="hideToast()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <!-- ==================== SCREEN 1: START & IDENTIFICATION ==================== -->
+        <section id="startScreen" class="max-w-2xl mx-auto">
+            <div class="bg-white rounded-3xl shadow-lg border border-slate-200/80 overflow-hidden">
+                <div class="bg-gradient-to-r from-brand-900 via-brand-800 to-indigo-900 p-6 sm:p-8 text-white">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold tracking-wide uppercase mb-3">
+                        <i class="fa-solid fa-layer-group"></i> Interactive Assessment Portal
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+                        Unit 1: Further on Sets
+                    </h2>
+                    <p class="text-brand-100 text-sm sm:text-base mt-2">
+                        Complete all <strong>40 comprehensive items</strong> (30 Multiple-Choice Questions &amp; 10 Interactive Workout Matching Items) featuring irreversible instant feedback, elaborated bilingual English &amp; Amharic explanations, and a dedicated British female voice narrator.
+                    </p>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <!-- Exam Overview Badges -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200">
+                            <div class="text-xl font-extrabold text-brand-700">30</div>
+                            <div class="text-xs font-semibold text-slate-500">Multiple Choice</div>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200">
+                            <div class="text-xl font-extrabold text-indigo-700">10</div>
+                            <div class="text-xs font-semibold text-slate-500">Workout Matching</div>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200">
+                            <div class="text-xl font-extrabold text-emerald-700">EN / አማ</div>
+                            <div class="text-xs font-semibold text-slate-500">Bilingual Guide</div>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200">
+                            <div class="text-xl font-extrabold text-amber-600"><i class="fa-solid fa-headset"></i> UK</div>
+                            <div class="text-xs font-semibold text-slate-500">Female Narrator</div>
+                        </div>
+                    </div>
+
+                    <!-- Student Identification Fields -->
+                    <div class="space-y-4 pt-2 border-t border-slate-100">
+                        <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-id-card text-brand-600"></i> Examinee Identification
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="studentNameInput" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                    Full Name <span class="text-rose-600">*</span>
+                                </label>
+                                <input type="text" id="studentNameInput" placeholder="e.g., Hanna Tesfaye Girma" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-200 outline-none text-sm font-medium transition">
+                            </div>
+                            <div>
+                                <label for="studentIdInput" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                    Student ID Number <span class="text-rose-600">*</span>
+                                </label>
+                                <input type="text" id="studentIdInput" placeholder="e.g., G9-2026-0094" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-200 outline-none text-sm font-medium transition">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="studentSectionInput" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                Grade &amp; Section (Optional)
+                            </label>
+                            <input type="text" id="studentSectionInput" placeholder="e.g., Grade 9 - Section C" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-200 outline-none text-sm font-medium transition">
+                        </div>
+                    </div>
+
+                    <!-- Assessment Rules -->
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs sm:text-sm text-amber-900 space-y-1.5">
+                        <p class="font-bold flex items-center gap-2"><i class="fa-solid fa-triangle-exclamation text-amber-600"></i> Assessment Rules:</p>
+                        <ul class="list-disc list-inside space-y-1 text-amber-800">
+                            <li><strong>Irreversible Instant Feedback:</strong> Your answer locks immediately upon selection, highlighting the right/wrong choice and displaying detailed English &amp; Amharic explanations.</li>
+                            <li><strong>Navigation:</strong> Move between items with <em>Back</em>, <em>Jump Next / Skip</em>, or the Question Grid, then click <em>Submit Assessment</em> when ready.</li>
+                            <li><strong>Contact Support:</strong> YT Tutorial Center For Kids — <strong>0938017837</strong>.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Start Button -->
+                    <button onclick="startQuiz()" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-brand-600 to-indigo-700 hover:from-brand-700 hover:to-indigo-800 text-white font-bold text-base sm:text-lg shadow-lg hover:shadow-xl transform active:scale-[0.99] transition flex items-center justify-center gap-3">
+                        <span>Start Quiz</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SCREEN 2: ACTIVE QUIZ ==================== -->
+        <section id="quizScreen" class="hidden space-y-5">
+            <!-- Student & Progress Bar Card -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                    <div class="flex flex-wrap items-center gap-2 sm:gap-4 text-xs sm:text-sm">
+                        <span class="font-bold text-slate-800 bg-slate-100 px-3 py-1.5 rounded-xl">
+                            <i class="fa-solid fa-user text-brand-600 mr-1.5"></i><span id="displayStudentName"></span>
+                        </span>
+                        <span class="font-semibold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-xl">
+                            <i class="fa-solid fa-hashtag text-indigo-600 mr-1"></i>ID: <span id="displayStudentId"></span>
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-3 text-xs sm:text-sm font-bold">
+                        <span class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            Score: <span id="liveScoreDisplay">0</span> / 40
+                        </span>
+                        <span class="px-3 py-1.5 rounded-xl bg-brand-50 text-brand-700 border border-brand-200">
+                            Answered: <span id="answeredCountDisplay">0</span> / 40
+                        </span>
+                    </div>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                    <div id="progressBarFill" class="bg-gradient-to-r from-brand-600 to-indigo-600 h-2.5 rounded-full transition-all duration-300" style="width: 2.5%"></div>
+                </div>
+            </div>
+
+            <!-- Main Quiz Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+                <!-- Question Card -->
+                <div class="lg:col-span-8 bg-white rounded-3xl shadow-md border border-slate-200/90 overflow-hidden">
+                    <!-- Top Strip -->
+                    <div class="bg-slate-50 border-b border-slate-200 px-5 sm:px-7 py-3.5 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span id="partBadge" class="px-3 py-1 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-brand-100 text-brand-800">
+                                Part I: Multiple Choice
+                            </span>
+                            <span id="questionCounterBadge" class="text-sm font-bold text-slate-600">
+                                Item 1 of 40
+                            </span>
+                        </div>
+                        <!-- British Female Narrator Controls -->
+                        <div class="flex items-center gap-2">
+                            <button id="narrateQuestionBtn" onclick="narrateCurrentQuestion()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm transition">
+                                <i class="fa-solid fa-ear-listen"></i>
+                                <span>Read Question (UK Voice)</span>
+                            </button>
+                            <button id="stopSpeechBtn" onclick="stopNarration()" class="p-1.5 rounded-xl text-xs font-bold bg-slate-200 text-slate-700 hover:bg-slate-300 transition" title="Stop Narration">
+                                <i class="fa-solid fa-stop"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Question Body -->
+                    <div class="p-5 sm:p-7 space-y-6">
+                        <div>
+                            <div id="questionTypeHint" class="text-xs font-semibold text-indigo-600 uppercase tracking-wide mb-1.5"></div>
+                            <h3 id="questionStem" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed"></h3>
+                        </div>
+
+                        <!-- Clickable Option / Matching Buttons -->
+                        <div id="optionsContainer" class="space-y-3"></div>
+
+                        <!-- Instant Feedback & Bilingual Explanation Box -->
+                        <div id="feedbackBox" class="hidden rounded-2xl border-2 p-5 space-y-4 transition-all">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div id="feedbackBanner" class="flex items-center gap-2.5 font-extrabold text-base sm:text-lg"></div>
+                                <button onclick="narrateCurrentExplanation()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-white/90 hover:bg-white text-slate-800 border border-slate-300 shadow-sm transition">
+                                    <i class="fa-solid fa-volume-high text-indigo-600"></i>
+                                    <span>Listen to Explanation</span>
+                                </button>
+                            </div>
+
+                            <!-- English Explanation -->
+                            <div class="bg-white/90 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+                                <div class="text-xs font-extrabold uppercase tracking-wider text-brand-800 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-language"></i> Elaborated Explanation (English)
+                                </div>
+                                <p id="explanationEn" class="text-sm sm:text-base text-slate-800 leading-relaxed"></p>
+                            </div>
+
+                            <!-- Amharic Explanation -->
+                            <div class="bg-white/90 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+                                <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-book-open"></i> ሰፊ እና ዝርዝር ማብራሪያ (Amharic)
+                                </div>
+                                <p id="explanationAm" class="text-sm sm:text-base text-slate-800 leading-relaxed"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Controls: Back, Jump Next / Skip, Submit -->
+                    <div class="bg-slate-50 border-t border-slate-200 px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-3">
+                        <button id="backBtn" onclick="prevQuestion()" class="px-5 py-2.5 rounded-xl font-bold text-sm bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-2">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Back</span>
+                        </button>
+
+                        <div class="flex items-center gap-3">
+                            <button id="nextSkipBtn" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl font-bold text-sm bg-brand-600 text-white hover:bg-brand-700 shadow-sm transition flex items-center gap-2">
+                                <span id="nextSkipLabel">Jump Next / Skip</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+
+                            <button id="submitQuizBtn" onclick="confirmAndSubmitQuiz()" class="px-6 py-2.5 rounded-xl font-extrabold text-sm bg-emerald-600 text-white hover:bg-emerald-700 shadow-md transition flex items-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Submit</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Sidebar: Question Navigator Grid -->
+                <aside class="lg:col-span-4 bg-white rounded-3xl shadow-md border border-slate-200/90 p-5 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <h4 class="font-extrabold text-sm text-slate-800 uppercase tracking-wide">
+                            Question Navigator
+                        </h4>
+                        <span class="text-xs font-semibold text-slate-500">40 Items</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2 text-xs font-medium text-slate-600">
+                        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span> Correct</div>
+                        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span> Incorrect</div>
+                        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-brand-600 inline-block"></span> Current</div>
+                        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-slate-200 inline-block"></span> Unanswered</div>
+                    </div>
+
+                    <div>
+                        <p class="text-xs font-bold text-slate-500 mb-2">Part I: Multiple-Choice (1–30)</p>
+                        <div id="mcqPalette" class="grid grid-cols-6 sm:grid-cols-10 lg:grid-cols-6 gap-1.5"></div>
+                    </div>
+
+                    <div class="pt-2 border-t border-slate-100">
+                        <p class="text-xs font-bold text-indigo-600 mb-2">Part II: Workout Matching (31–40)</p>
+                        <div id="workoutPalette" class="grid grid-cols-5 gap-1.5"></div>
+                    </div>
+
+                    <div class="pt-3 border-t border-slate-100">
+                        <button onclick="confirmAndSubmitQuiz()" class="w-full py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-check-double"></i>
+                            <span>Submit Quiz</span>
+                        </button>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ==================== SCREEN 3: FINAL RESULTS & EMAIL SUBMISSION ==================== -->
+        <section id="resultScreen" class="hidden max-w-4xl mx-auto space-y-6">
+            <div class="bg-white rounded-3xl shadow-lg border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-r from-brand-900 via-indigo-900 to-slate-900 p-6 sm:p-8 text-white text-center space-y-2">
+                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-white/15 text-3xl mb-2">
+                        <i class="fa-solid fa-award text-amber-300"></i>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold">Quiz Submitted &amp; Graded!</h2>
+                    <p class="text-brand-100 text-sm sm:text-base">
+                        Official Score Report — YT Tutorial Center For Kids (Contact: 0938017837)
+                    </p>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <!-- Student Summary Banner -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200 text-sm">
+                        <div>
+                            <span class="text-slate-500 block text-xs font-semibold uppercase">Student Full Name</span>
+                            <strong id="resStudentName" class="text-slate-900 text-base"></strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-xs font-semibold uppercase">Student ID Number</span>
+                            <strong id="resStudentId" class="text-slate-900 text-base"></strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-xs font-semibold uppercase">Grade &amp; Section</span>
+                            <strong id="resStudentSection" class="text-slate-900 text-base"></strong>
+                        </div>
+                    </div>
+
+                    <!-- Score Breakdown Cards -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+                        <div class="p-4 rounded-2xl bg-brand-50 border border-brand-200">
+                            <div id="resTotalScore" class="text-2xl sm:text-3xl font-extrabold text-brand-800">0 / 40</div>
+                            <div class="text-xs font-bold text-brand-600 uppercase mt-1">Total Score</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200">
+                            <div id="resPercentage" class="text-2xl sm:text-3xl font-extrabold text-indigo-800">0%</div>
+                            <div class="text-xs font-bold text-indigo-600 uppercase mt-1">Percentage</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+                            <div id="resMcqScore" class="text-2xl sm:text-3xl font-extrabold text-emerald-800">0 / 30</div>
+                            <div class="text-xs font-bold text-emerald-600 uppercase mt-1">Part I (MCQ)</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+                            <div id="resWorkoutScore" class="text-2xl sm:text-3xl font-extrabold text-amber-800">0 / 10</div>
+                            <div class="text-xs font-bold text-amber-600 uppercase mt-1">Part II (Workout)</div>
+                        </div>
+                    </div>
+
+                    <!-- Performance Remark & Narrator Button -->
+                    <div class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase text-indigo-700">Instructor Evaluation</span>
+                            <p id="resGradeRemark" class="text-sm sm:text-base font-bold text-slate-900 mt-0.5"></p>
+                        </div>
+                        <button onclick="narrateFinalResult()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-sm transition">
+                            <i class="fa-solid fa-volume-high"></i>
+                            <span>Read Result Aloud</span>
+                        </button>
+                    </div>
+
+                    <!-- Email Score Submission to mesayferedegn2@gmail.com -->
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 space-y-3">
+                        <h3 class="font-extrabold text-emerald-900 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-envelope-circle-check text-emerald-600"></i>
+                            Send Score via Email to Teacher
+                        </h3>
+                        <p class="text-xs sm:text-sm text-emerald-800">
+                            Send your score report directly to <strong>mesayferedegn2@gmail.com</strong> using your email client, or copy the formatted score summary to clipboard.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-3 pt-1">
+                            <a id="mailtoTeacherBtn" href="#" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition inline-flex items-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Send Score via Email (mesayferedegn2@gmail.com)</span>
+                            </a>
+                            <button onclick="copyScoreReport()" class="px-4 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-sm transition inline-flex items-center gap-2">
+                                <i class="fa-solid fa-copy"></i>
+                                <span>Copy Report Text</span>
+                            </button>
+                            <button onclick="openTeacherModal()" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm transition inline-flex items-center gap-2">
+                                <i class="fa-solid fa-table-list"></i>
+                                <span>Teacher Dashboard</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Complete 40-Item Bilingual Review -->
+                    <div class="space-y-3 pt-2">
+                        <h3 class="font-extrabold text-slate-900 text-lg border-b border-slate-200 pb-2">
+                            Complete Item-by-Item Bilingual Review (All 40 Items)
+                        </h3>
+                        <div id="fullReviewList" class="space-y-3 max-h-[520px] overflow-y-auto pr-1"></div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-200 flex justify-between items-center">
+                        <button onclick="resetForNewStudent()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow transition flex items-center gap-2">
+                            <i class="fa-solid fa-rotate-right"></i>
+                            <span>Start New Student Session</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== TEACHER SUMMARY DASHBOARD MODAL ==================== -->
+    <div id="teacherModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden border border-slate-200">
+            <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-chalkboard-user text-amber-400 text-xl"></i>
+                    <div>
+                        <h3 class="font-extrabold text-base sm:text-lg">Teacher Results &amp; Summary Dashboard</h3>
+                        <p class="text-xs text-slate-300">YT Tutorial Center For Kids • Teacher Email: mesayferedegn2@gmail.com</p>
+                    </div>
+                </div>
+                <button onclick="closeTeacherModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto space-y-5 flex-1">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                        <span class="text-xs font-bold text-slate-500 uppercase">Total Submissions</span>
+                        <div id="dashTotalStudents" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                        <span class="text-xs font-bold text-slate-500 uppercase">Class Average Score</span>
+                        <div id="dashAvgScore" class="text-2xl font-extrabold text-brand-700 mt-1">0%</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                        <span class="text-xs font-bold text-slate-500 uppercase">Highest Score</span>
+                        <div id="dashHighScore" class="text-2xl font-extrabold text-emerald-700 mt-1">0 / 40</div>
+                    </div>
+                </div>
+
+                <div class="border border-slate-200 rounded-2xl overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 border-b border-slate-200 text-xs uppercase">
+                                <th class="py-3 px-4 font-bold">Student Name</th>
+                                <th class="py-3 px-4 font-bold">ID Number</th>
+                                <th class="py-3 px-4 font-bold">Section</th>
+                                <th class="py-3 px-4 font-bold">Part I (30)</th>
+                                <th class="py-3 px-4 font-bold">Part II (10)</th>
+                                <th class="py-3 px-4 font-bold">Total (40)</th>
+                                <th class="py-3 px-4 font-bold">%</th>
+                                <th class="py-3 px-4 font-bold">Date/Time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teacherTableBody" class="divide-y divide-slate-200"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 border-t border-slate-200 px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                <button onclick="exportAllResultsCSV()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+                    <i class="fa-solid fa-file-csv"></i>
+                    <span>Download CSV Report</span>
+                </button>
+                <button onclick="closeTeacherModal()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs sm:text-sm font-bold transition">
+                    Close Dashboard
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <span>&copy; 2026 YT Tutorial Center For Kids • Grade 9 Mathematics (Unit 1: Further on Sets)</span>
+            <span class="font-semibold text-slate-700">Contact: 0938017837 | Email: mesayferedegn2@gmail.com</span>
+        </div>
+    </footer>
+
+    <!-- Hidden textarea for reliable iFrame clipboard copy -->
+    <textarea id="clipboardHelper" class="sr-only" aria-hidden="true"></textarea>
+
+    <script>
+        // =========================================================================
+        // COMPLETE QUESTION BANK: 30 MCQs + 10 WORKOUT MATCHING ITEMS (ALL 40 ITEMS)
+        // Proportional non-patterned distribution: A=10, B=10, C=10, D=10
+        // =========================================================================
+        const quizData = [
+            // ---------------- PART I: 30 MULTIPLE-CHOICE ITEMS ----------------
+            {
+                id: 1,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "Which one of the following collections forms a well-defined set?",
+                speechStem: "Question 1. Which one of the following collections forms a well-defined set?",
+                options: {
+                    A: "The collection of beautiful girls in your class",
+                    B: "The collection of efficient doctors in Black Lion Hospital",
+                    C: "The collection of all natural numbers less than 100",
+                    D: "The collection of hardworking teachers in a school"
+                },
+                correct: "C",
+                explanationEn: "A set is well-defined when there is an objective, unambiguous rule that determines whether any given object belongs to the set or not. The collection of all natural numbers less than 100 ({1, 2, 3, ..., 99}) is completely objective and clear. By contrast, terms like 'beautiful', 'efficient', and 'hardworking' are subjective opinions, so those collections do not form well-defined sets.",
+                explanationAm: "አንድ ስብስብ በግልጽ የተገለጸ (well-defined) የሚባለው ማንኛውም ነገር በስብስቡ ውስጥ መግባት አለመግባቱን በጥርጣሬ ሳይሆን በግልጽ መወሰን ሲቻል ነው። ከ 100 የሚያንሱ የተፈጥሮ ቁጥሮች ({1, 2, ..., 99}) በግልጽ የሚታወቁ ስለሆኑ ትክክለኛ ስብስብ ይመሠርታሉ። 'ቆንጆ'፣ 'ብቁ' ወይም 'ታታሪ' የሚሉ ቃላት የግል አመለካከትን ስለሚያሳዩ ግልጽ የሆነ ስብስብ አይፈጥሩም።"
+            },
+            {
+                id: 2,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "Let A be the set of positive even numbers. Which one of the following statements is true?",
+                speechStem: "Question 2. Let A be the set of positive even numbers. Which one of the following statements is true?",
+                options: {
+                    A: "0 ∈ A",
+                    B: "−2 ∈ A",
+                    C: "5 ∈ A",
+                    D: "4 ∈ A"
+                },
+                correct: "D",
+                explanationEn: "Positive even numbers are natural numbers divisible by 2: A = {2, 4, 6, 8, ...}. Since 4 is a positive integer divisible by 2, 4 belongs to A (4 ∈ A). Zero (0) is neither positive nor negative, −2 is negative, and 5 is odd.",
+                explanationAm: "አዎንታዊ ኢቭን (positive even) ቁጥሮች ለ 2 የሚካፈሉ አዎንታዊ ኢንቲጀሮች ናቸው፦ A = {2, 4, 6, 8, ...}። 4 አዎንታዊ ኢንቲጀር እና ለ 2 የሚካፈል ስለሆነ 4 ∈ A እውነት ነው። 0 አዎንታዊ አይደለም፤ −2 አሉታዊ ነው፤ 5 ደግሞ ጎዶሎ (odd) ቁጥር ነው።"
+            },
+            {
+                id: 3,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "Which of the following represents the set C = {2n | n = 0, 1, 2, 3, ...} using the partial listing method?",
+                speechStem: "Question 3. Which of the following represents the set C equals 2 n such that n equals 0, 1, 2, 3, and so on, using the partial listing method?",
+                options: {
+                    A: "{0, 2, 4, 6, ...}",
+                    B: "{2, 4, 6, 8, ...}",
+                    C: "{1, 3, 5, 7, ...}",
+                    D: "{0, 1, 2, 3, ...}"
+                },
+                correct: "A",
+                explanationEn: "Substitute n = 0, 1, 2, 3, ... into 2n: for n = 0, 2(0) = 0; for n = 1, 2(1) = 2; for n = 2, 2(2) = 4; for n = 3, 2(3) = 6. Therefore, the partial listing representation is {0, 2, 4, 6, ...}, which is the set of non-negative even integers.",
+                explanationAm: "በ 2n ውስጥ n = 0, 1, 2, 3, ... ስንተካ፦ n = 0 ሲሆን 2(0) = 0፤ n = 1 ሲሆን 2(1) = 2፤ n = 2 ሲሆን 2(2) = 4፤ n = 3 ሲሆን 2(3) = 6 ይሆናል። ስለዚህ በዝርዝር ሲጻፍ {0, 2, 4, 6, ...} ይሆናል።"
+            },
+            {
+                id: 4,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "Which set-builder notation correctly describes the set F = {1, 4, 9, 16, 25}?",
+                speechStem: "Question 4. Which set-builder notation correctly describes the set F equals 1, 4, 9, 16, 25?",
+                options: {
+                    A: "{x² | x ∈ ℕ and x ≤ 25}",
+                    B: "{x² | x ∈ ℕ and x ≤ 5}",
+                    C: "{x² | x ∈ 𝕎 and x < 5}",
+                    D: "{2x | x ∈ ℕ and x ≤ 5}"
+                },
+                correct: "B",
+                explanationEn: "Each element of F is the square of a natural number from 1 to 5: 1² = 1, 2² = 4, 3² = 9, 4² = 16, and 5² = 25. Thus, {x² | x ∈ ℕ and x ≤ 5} accurately generates all five elements and no others.",
+                explanationAm: "የ F እያንዳንዱ አባል ከ 1 እስከ 5 ያሉ የተፈጥሮ ቁጥሮች ስኩዌር ነው፦ 1² = 1፣ 2² = 4፣ 3² = 9፣ 4² = 16 እና 5² = 25። ስለዚህ በስብስብ ገላጭ ዘዴ {x² | x ∈ ℕ and x ≤ 5} በትክክል ይገልጸዋል።"
+            },
+            {
+                id: 5,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "Which of the following sets is an empty (null) set?",
+                speechStem: "Question 5. Which of the following sets is an empty or null set?",
+                options: {
+                    A: "{0}",
+                    B: "{∅}",
+                    C: "{x | x ∈ ℕ and 5 < x < 6}",
+                    D: "{x | x ∈ ℤ and −1 < x < 1}"
+                },
+                correct: "C",
+                explanationEn: "An empty set contains no elements at all. There is no natural number strictly between 5 and 6, so {x | x ∈ ℕ and 5 < x < 6} is empty (∅). By contrast, {0} has one element (0), {∅} has one element (the empty set), and {x ∈ ℤ | −1 < x < 1} equals {0}.",
+                explanationAm: "ባዶ ስብስብ (empty set) ምንም አባል የሌለው ስብስብ ነው። ከ 5 እና ከ 6 መካከል የሚገኝ የተፈጥሮ ቁጥር ስለሌለ {x | x ∈ ℕ and 5 < x < 6} ባዶ ስብስብ ነው። {0} አንድ አባል (0) አለው፤ {∅} ደግሞ አንድ አባል አለው።"
+            },
+            {
+                id: 6,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "Which one of the following is an infinite set?",
+                speechStem: "Question 6. Which one of the following is an infinite set?",
+                options: {
+                    A: "The set of African countries",
+                    B: "{x | x ∈ ℤ and x < −1}",
+                    C: "The set of natural numbers up to 10",
+                    D: "The set of days in a week"
+                },
+                correct: "B",
+                explanationEn: "An infinite set has an unlimited (uncountable, endless) number of elements. The set {x | x ∈ ℤ and x < −1} = {..., −4, −3, −2} continues infinitely to the left. The other three sets have a finite, definite number of elements.",
+                explanationAm: "ወሰን የሌለው ስብስብ (infinite set) የማያልቅ የአባላት ብዛት ያለው ነው። {x | x ∈ ℤ and x < −1} = {..., −4, −3, −2} ወደ ግራ ሳይቋረጥ ስለሚቀጥል infinite ስብስብ ነው። ሌሎቹ ሦስቱ የተወሰነ (finite) የአባላት ብዛት አላቸው።"
+            },
+            {
+                id: 7,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "Let I = {x | x ∈ 𝕎, x < 5} and J = {x | x ∈ ℕ, x ≤ 5}. Which statement correctly describes the relationship between I and J?",
+                speechStem: "Question 7. Let I be the set of whole numbers less than 5, and J be the set of natural numbers less than or equal to 5. Which statement correctly describes the relationship between I and J?",
+                options: {
+                    A: "I and J are equal sets",
+                    B: "Neither equal nor equivalent",
+                    C: "I is a proper subset of J",
+                    D: "Equivalent sets but not equal"
+                },
+                correct: "D",
+                explanationEn: "List the elements: I = {0, 1, 2, 3, 4}, so n(I) = 5, and J = {1, 2, 3, 4, 5}, so n(J) = 5. Because n(I) = n(J) = 5, there is a one-to-one correspondence between I and J, making them equivalent sets. However, their elements are not identical (e.g., 0 ∈ I but 0 ∉ J), so they are not equal.",
+                explanationAm: "አባላቱን ስንዘረዝር I = {0, 1, 2, 3, 4} ሲሆን n(I) = 5 ነው፤ J = {1, 2, 3, 4, 5} ሲሆን n(J) = 5 ነው። የአባላት ብዛታቸው እኩል (5) ስለሆነ ተመጣጣኝ (equivalent) ናቸው፤ አባላቱ ግን አንድ ዓይነት ስላልሆኑ እኩል (equal) አይደሉም።"
+            },
+            {
+                id: 8,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "If set H = {1, 3, 5}, how many subsets and how many proper subsets does H have respectively?",
+                speechStem: "Question 8. If set H equals 1, 3, 5, how many subsets and how many proper subsets does H have respectively?",
+                options: {
+                    A: "8 and 7",
+                    B: "6 and 5",
+                    C: "7 and 8",
+                    D: "8 and 6"
+                },
+                correct: "A",
+                explanationEn: "Set H has n(H) = 3 elements. A finite set with n elements has 2ⁿ subsets, so H has 2³ = 8 subsets: ∅, {1}, {3}, {5}, {1, 3}, {1, 5}, {3, 5}, and {1, 3, 5}. The number of proper subsets is 2ⁿ − 1 = 8 − 1 = 7 (excluding H itself).",
+                explanationAm: "የ H የአባላት ብዛት n(H) = 3 ነው። የንዑሳን ስብስቦች (subsets) ብዛት 2³ = 8 ሲሆን፣ የትክክለኛ ንዑሳን ስብስቦች (proper subsets) ብዛት ደግሞ 2³ − 1 = 7 ነው (ስብስቡ ራሱ {1, 3, 5} ስለሚቀነስ)።"
+            },
+            {
+                id: 9,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "If a finite set A has 31 proper subsets, what is the number of elements in set A, n(A)?",
+                speechStem: "Question 9. If a finite set A has 31 proper subsets, what is the number of elements in set A?",
+                options: {
+                    A: "6",
+                    B: "5",
+                    C: "4",
+                    D: "32"
+                },
+                correct: "B",
+                explanationEn: "The number of proper subsets of a set with n elements is 2ⁿ − 1. Given 2ⁿ − 1 = 31, add 1 to both sides: 2ⁿ = 32 = 2⁵. Therefore, n(A) = 5.",
+                explanationAm: "የ n አባላት ያሉት ስብስብ የትክክለኛ ንዑሳን ስብስቦች ብዛት 2ⁿ − 1 ነው። 2ⁿ − 1 = 31 ሲሆን 2ⁿ = 32 = 2⁵ ስለሚሆን n(A) = 5 ይሆናል።"
+            },
+            {
+                id: 10,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "Let E = {1, 2} and F = {x | 0 < x < 3, x ∈ ℤ}. Which symbol makes the statement E ___ F true?",
+                speechStem: "Question 10. Let E be the set 1, 2, and F be the set of integers x such that 0 is less than x and x is less than 3. Which symbol makes the statement E blank F true?",
+                options: {
+                    A: "⊂",
+                    B: "⊃",
+                    C: "=",
+                    D: "∈"
+                },
+                correct: "C",
+                explanationEn: "The integers strictly between 0 and 3 are 1 and 2, so F = {1, 2}. Since E = {1, 2} and F = {1, 2} have the exact same elements, E = F is true.",
+                explanationAm: "ከ 0 እና ከ 3 መካከል ያሉ ኢንቲጀሮች 1 እና 2 ናቸው፤ ስለዚህ F = {1, 2} ነው። E = {1, 2} እና F = {1, 2} በትክክል ተመሳሳይ አባላት ስላሏቸው E = F እውነት ነው።"
+            },
+            {
+                id: 11,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "Two sets A and B are called disjoint sets if and only if:",
+                speechStem: "Question 11. Two sets A and B are called disjoint sets if and only if what condition holds?",
+                options: {
+                    A: "A ∪ B = ∅",
+                    B: "A − B = ∅",
+                    C: "A = B",
+                    D: "A ∩ B = ∅"
+                },
+                correct: "D",
+                explanationEn: "Two sets are disjoint if they share no common elements at all—that is, their intersection is the empty set: A ∩ B = ∅.",
+                explanationAm: "ሁለት ስብስቦች ምንም የጋራ አባል ከሌላቸው ልዩ (disjoint) ስብስቦች ይባላሉ፤ ይህም ማለት መገናኛቸው (intersection) ባዶ ስብስብ ነው፦ A ∩ B = ∅።"
+            },
+            {
+                id: 12,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "Let A = {2, 4, 6, 8, 10, ...} and B = {3, 6, 9, 12, 15, ...}. What is A ∩ B?",
+                speechStem: "Question 12. Let A be the set of even positive integers, and B be the set of positive multiples of 3. What is A intersection B?",
+                options: {
+                    A: "{6, 12, 18, 24, ...}",
+                    B: "{2, 3, 4, 6, 8, 9, ...}",
+                    C: "{3, 9, 15, 21, ...}",
+                    D: "{2, 4, 8, 10, ...}"
+                },
+                correct: "A",
+                explanationEn: "The intersection A ∩ B contains elements that are in both A (even positive integers) and B (multiples of 3). Numbers that are both even and multiples of 3 are multiples of 6: {6, 12, 18, 24, ...}.",
+                explanationAm: "A ∩ B በሁለቱም ስብስቦች ውስጥ የሚገኙ የጋራ አባላትን ይይዛል። ሁለቱንም (ኢቭን እና የ 3 ብዜት) የሚያሟሉት የ 6 ብዜቶች {6, 12, 18, 24, ...} ናቸው።"
+            },
+            {
+                id: 13,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "Let U = {1, 2, 3, ..., 10}, A = {2, 5, 9}, and B = {1, 5, 6, 8}. What is A′ ∩ B′?",
+                speechStem: "Question 13. Let U be the natural numbers from 1 to 10, A equals 2, 5, 9, and B equals 1, 5, 6, 8. What is A complement intersect B complement?",
+                options: {
+                    A: "{5}",
+                    B: "{3, 4, 7, 10}",
+                    C: "{1, 2, 6, 8, 9}",
+                    D: "{1, 2, 3, 4, 6, 7, 8, 9, 10}"
+                },
+                correct: "B",
+                explanationEn: "First find A ∪ B = {1, 2, 5, 6, 8, 9}. By De Morgan's Law, A′ ∩ B′ = (A ∪ B)′, which consists of all elements in U that are not in A ∪ B: {3, 4, 7, 10}.",
+                explanationAm: "መጀመሪያ A ∪ B = {1, 2, 5, 6, 8, 9} እናገኛለን። በዲሞርጋን ሕግ A′ ∩ B′ = (A ∪ B)′ ስለሆነ ከ U ውስጥ በ A ∪ B ያልገቡት {3, 4, 7, 10} ናቸው።"
+            },
+            {
+                id: 14,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "According to De Morgan's Law, for any two subsets A and B of a universal set U, (A ∩ B)′ is equal to:",
+                speechStem: "Question 14. According to De Morgan's Law, for any two subsets A and B of a universal set U, the complement of A intersect B is equal to what?",
+                options: {
+                    A: "A′ ∩ B′",
+                    B: "(A ∪ B)′",
+                    C: "A′ ∪ B′",
+                    D: "A − B"
+                },
+                correct: "C",
+                explanationEn: "De Morgan's Second Law states that the complement of the intersection of two sets equals the union of their complements: (A ∩ B)′ = A′ ∪ B′.",
+                explanationAm: "የዲሞርጋን ሁለተኛ ሕግ የሁለት ስብስቦች መገናኛ ማሟያ (complement) የየራሳቸው ማሟያዎች ውህድ (union) እንደሆነ ይገልጻል፦ (A ∩ B)′ = A′ ∪ B′።"
+            },
+            {
+                id: 15,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "Let U be the set of one-digit numbers {0, 1, 2, ..., 9}, A be the set of even numbers in U, and B be the set of prime numbers less than 10. What is U − (A ∪ B)?",
+                speechStem: "Question 15. Let U be the set of one-digit numbers from 0 to 9, A be the even numbers in U, and B be the prime numbers less than 10. What is U minus A union B?",
+                options: {
+                    A: "{0, 4, 6, 8}",
+                    B: "{3, 5, 7}",
+                    C: "{2}",
+                    D: "{1, 9}"
+                },
+                correct: "D",
+                explanationEn: "Here A = {0, 2, 4, 6, 8} and B = {2, 3, 5, 7}. Their union is A ∪ B = {0, 2, 3, 4, 5, 6, 7, 8}. Removing these elements from U = {0, 1, 2, ..., 9} leaves U − (A ∪ B) = {1, 9}.",
+                explanationAm: "A = {0, 2, 4, 6, 8} እና B = {2, 3, 5, 7} ሲሆኑ ውህዳቸው A ∪ B = {0, 2, 3, 4, 5, 6, 7, 8} ነው። ከ U ውስጥ እነዚህን ስናወጣ U − (A ∪ B) = {1, 9} ይሆናል።"
+            },
+            {
+                id: 16,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "For any two sets A and B, the relative complement A − B (or A \\ B) is always equal to:",
+                speechStem: "Question 16. For any two sets A and B, the relative complement A minus B is always equal to what?",
+                options: {
+                    A: "A ∩ B′",
+                    B: "A′ ∩ B",
+                    C: "B − A",
+                    D: "A ∪ B′"
+                },
+                correct: "A",
+                explanationEn: "By Theorem 1.1 in set theory, A − B = {x | x ∈ A and x ∉ B} = {x | x ∈ A and x ∈ B′} = A ∩ B′.",
+                explanationAm: "በስብስብ ቲዎሪ መሠረት A − B ማለት በ A ውስጥ ያሉ እና በ B ውስጥ የሌሉ አባላት ስብስብ ሲሆን ይህም ሁልጊዜ ከ A ∩ B′ ጋር እኩል ነው።"
+            },
+            {
+                id: 17,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "Which of the following statements is true for any two subsets A and B of a universal set U?",
+                speechStem: "Question 17. Which of the following statements is true for any two subsets A and B of a universal set U?",
+                options: {
+                    A: "If A ⊆ B, then A′ ⊆ B′",
+                    B: "If A ⊆ B, then B′ ⊆ A′",
+                    C: "(A′)′ = U − A",
+                    D: "U′ = U"
+                },
+                correct: "B",
+                explanationEn: "If every element of A is in B (A ⊆ B), then any element outside B (in B′) must also lie outside A (in A′). Thus, A ⊆ B ⇔ B′ ⊆ A′. Note that (A′)′ = A and U′ = ∅.",
+                explanationAm: "A ⊆ B ከሆነ የ B ውጭ የሆኑ አባላት (B′) የ A ውጭም (A′) ይሆናሉ፤ ስለዚህ A ⊆ B ሲሆን B′ ⊆ A′ ይሆናል። (A′)′ = A እና U′ = ∅ ናቸው።"
+            },
+            {
+                id: 18,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "Consider U = {1, 2, 3, ..., 14}, A = {2, 3, 5, 7, 11}, and B = {2, 4, 8, 9, 10, 11}. Which one of the following is true?",
+                speechStem: "Question 18. Consider U equals 1 to 14, A equals 2, 3, 5, 7, 11, and B equals 2, 4, 8, 9, 10, 11. Which one of the following is true?",
+                options: {
+                    A: "(A ∪ B)′ = {1, 4, 6, 12, 13, 14}",
+                    B: "A ∩ B = A′ ∪ B′",
+                    C: "A \\ B = {3, 5, 7}",
+                    D: "A Δ B = (A ∩ B)′"
+                },
+                correct: "C",
+                explanationEn: "Removing the elements of B ({2, 4, 8, 9, 10, 11}) from A ({2, 3, 5, 7, 11}) leaves A \\ B = {3, 5, 7}. Option A is wrong because 4 ∈ B so 4 ∉ (A ∪ B)′.",
+                explanationAm: "ከ A = {2, 3, 5, 7, 11} ውስጥ የ B አባላትን ስናወጣ A \\ B = {3, 5, 7} ይሆናል። 4 በ B ውስጥ ስለሚገኝ በ (A ∪ B)′ ውስጥ ሊገባ አይችልም።"
+            },
+            {
+                id: 19,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "Given A = {0, 2, 3, 4, 5} and B = {0, 1, 2, 3, 5, 7, 9}, what is the symmetric difference A Δ B?",
+                speechStem: "Question 19. Given A equals 0, 2, 3, 4, 5 and B equals 0, 1, 2, 3, 5, 7, 9, what is the symmetric difference A delta B?",
+                options: {
+                    A: "{0, 2, 3, 5}",
+                    B: "{4}",
+                    C: "{1, 7, 9}",
+                    D: "{1, 4, 7, 9}"
+                },
+                correct: "D",
+                explanationEn: "A Δ B = (A \\ B) ∪ (B \\ A). Here A \\ B = {4} and B \\ A = {1, 7, 9}. Taking their union gives A Δ B = {1, 4, 7, 9} (all elements in A or B, except their common elements {0, 2, 3, 5}).",
+                explanationAm: "A Δ B = (A \\ B) ∪ (B \\ A) ነው። A \\ B = {4} እና B \\ A = {1, 7, 9} ሲሆኑ ውህዳቸው A Δ B = {1, 4, 7, 9} ይሆናል።"
+            },
+            {
+                id: 20,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "For any two sets A and B, if A Δ B = ∅, what can be concluded about sets A and B?",
+                speechStem: "Question 20. For any two sets A and B, if the symmetric difference A delta B equals the empty set, what can be concluded about sets A and B?",
+                options: {
+                    A: "A = B",
+                    B: "A and B are disjoint",
+                    C: "A = ∅ and B ≠ ∅",
+                    D: "A ⊂ B"
+                },
+                correct: "A",
+                explanationEn: "The symmetric difference A Δ B = (A \\ B) ∪ (B \\ A) is empty if and only if A \\ B = ∅ and B \\ A = ∅, which means every element of A is in B and every element of B is in A—that is, A = B.",
+                explanationAm: "A Δ B = (A \\ B) ∪ (B \\ A) = ∅ የሚሆነው A \\ B = ∅ እና B \\ A = ∅ ሲሆን ብቻ ነው፤ ይህም ማለት ሁለቱ ስብስቦች እኩል (A = B) ናቸው ማለት ነው።"
+            },
+            {
+                id: 21,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "Let U = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10}, A = {1, 3, 5, 7}, and B = {1, 2, 3, 4}. What is U \\ (A Δ B)?",
+                speechStem: "Question 21. Let U be 1 to 10, A equals 1, 3, 5, 7, and B equals 1, 2, 3, 4. What is U minus A delta B?",
+                options: {
+                    A: "{2, 4, 5, 7}",
+                    B: "{1, 3, 6, 8, 9, 10}",
+                    C: "{6, 8, 9, 10}",
+                    D: "{1, 3}"
+                },
+                correct: "B",
+                explanationEn: "First find A \\ B = {5, 7} and B \\ A = {2, 4}, so A Δ B = {2, 4, 5, 7}. Subtracting {2, 4, 5, 7} from U = {1, 2, ..., 10} gives U \\ (A Δ B) = {1, 3, 6, 8, 9, 10}.",
+                explanationAm: "መጀመሪያ A Δ B = {2, 4, 5, 7} እናገኛለን። ከ U = {1, 2, ..., 10} ውስጥ እነዚህን ስናወጣ U \\ (A Δ B) = {1, 3, 6, 8, 9, 10} ይሆናል።"
+            },
+            {
+                id: 22,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "If A × B = {(7, 6), (7, 4), (5, 4), (5, 6), (1, 4), (1, 6)}, what are sets A and B respectively?",
+                speechStem: "Question 22. If the Cartesian product A cross B equals the ordered pairs 7 comma 6, 7 comma 4, 5 comma 4, 5 comma 6, 1 comma 4, and 1 comma 6, what are sets A and B respectively?",
+                options: {
+                    A: "A = {4, 6} and B = {1, 5, 7}",
+                    B: "A = {1, 4, 5} and B = {6, 7}",
+                    C: "A = {1, 5, 7} and B = {4, 6}",
+                    D: "A = {7, 5, 1} and B = {6, 4, 7}"
+                },
+                correct: "C",
+                explanationEn: "In the Cartesian product A × B = {(a, b) : a ∈ A and b ∈ B}, set A is the set of all first coordinates ({7, 5, 1} = {1, 5, 7}) and set B is the set of all second coordinates ({6, 4} = {4, 6}).",
+                explanationAm: "በካርቴዥያን ብዜት A × B ውስጥ የመጀመሪያዎቹ አካላት ስብስብ A ሲሆን ({1, 5, 7}) ሁለተኛዎቹ አካላት ስብስብ ደግሞ B ({4, 6}) ነው።"
+            },
+            {
+                id: 23,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "Let A = {a, b, c}, B = {1, 2, 3}, and C = {3, 4}. How many ordered pairs are in A × (B ∪ C)?",
+                speechStem: "Question 23. Let A equals a, b, c, B equals 1, 2, 3, and C equals 3, 4. How many ordered pairs are in A cross B union C?",
+                options: {
+                    A: "9",
+                    B: "15",
+                    C: "7",
+                    D: "12"
+                },
+                correct: "D",
+                explanationEn: "First find B ∪ C = {1, 2, 3, 4} (without repeating 3), so n(B ∪ C) = 4. Since n(A) = 3, the number of ordered pairs in A × (B ∪ C) is n(A) × n(B ∪ C) = 3 × 4 = 12.",
+                explanationAm: "B ∪ C = {1, 2, 3, 4} ስለሆነ n(B ∪ C) = 4 ነው። n(A) = 3 ስለሆነ የ A × (B ∪ C) የቅደም ተከተል ጥንዶች ብዛት 3 × 4 = 12 ይሆናል።"
+            },
+            {
+                id: 24,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "If n(A) = 6 and n(B) = 4, what is the number of elements in the Cartesian product A × B, n(A × B)?",
+                speechStem: "Question 24. If the number of elements in A is 6 and the number of elements in B is 4, what is the number of elements in A cross B?",
+                options: {
+                    A: "24",
+                    B: "10",
+                    C: "12",
+                    D: "36"
+                },
+                correct: "A",
+                explanationEn: "For any two finite sets A and B, n(A × B) = n(A) × n(B). Therefore, n(A × B) = 6 × 4 = 24.",
+                explanationAm: "ለማንኛውም ሁለት ውሱን ስብስቦች n(A × B) = n(A) × n(B) ነው። ስለዚህ 6 × 4 = 24 ይሆናል።"
+            },
+            {
+                id: 25,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "If B ⊆ A, A ∩ B′ = {1, 4, 5}, and A ∪ B = {1, 2, 3, 4, 5, 6}, what is set B?",
+                speechStem: "Question 25. If B is a subset of A, A intersect B complement equals 1, 4, 5, and A union B equals 1, 2, 3, 4, 5, 6, what is set B?",
+                options: {
+                    A: "{1, 4, 5}",
+                    B: "{2, 3, 6}",
+                    C: "{1, 2, 3, 4, 5, 6}",
+                    D: "∅"
+                },
+                correct: "B",
+                explanationEn: "Since B ⊆ A, A ∪ B = A, so A = {1, 2, 3, 4, 5, 6}. The set A ∩ B′ = A − B contains elements of A that are not in B ({1, 4, 5}). Removing {1, 4, 5} from A leaves B = {2, 3, 6}.",
+                explanationAm: "B ⊆ A ስለሆነ A ∪ B = A = {1, 2, 3, 4, 5, 6} ነው። A ∩ B′ = {1, 4, 5} በ A ያሉ እና በ B የሌሉ አባላት ናቸው። ስለዚህ B = {2, 3, 6} ይሆናል።"
+            },
+            {
+                id: 26,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "Suppose U = {0, 1, 2, ..., 9} and A = {x | x is an even natural number less than or equal to 9}. Which of the following is equal to ∅ \\ U?",
+                speechStem: "Question 26. Suppose U is the one-digit numbers 0 to 9. Which of the following is equal to the empty set minus U?",
+                options: {
+                    A: "U",
+                    B: "A′",
+                    C: "∅",
+                    D: "{0}"
+                },
+                correct: "C",
+                explanationEn: "The difference ∅ \\ U consists of all elements that belong to the empty set ∅ and do not belong to U. Since ∅ has no elements at all, ∅ \\ U = ∅.",
+                explanationAm: "∅ \\ U ማለት በባዶ ስብስብ (∅) ውስጥ ያሉ ነገር ግን በ U ውስጥ የሌሉ አባላት ስብስብ ነው። ባዶ ስብስብ ምንም አባል ስለሌለው ∅ \\ U = ∅ ይሆናል።"
+            },
+            {
+                id: 27,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "Let A and B be two finite sets such that n(A) = 34, n(B) = 46, and n(A ∪ B) = 70. What is n(A ∩ B)?",
+                speechStem: "Question 27. Let A and B be two finite sets such that n of A equals 34, n of B equals 46, and n of A union B equals 70. What is n of A intersect B?",
+                options: {
+                    A: "12",
+                    B: "80",
+                    C: "24",
+                    D: "10"
+                },
+                correct: "D",
+                explanationEn: "Using the inclusion-exclusion formula n(A ∪ B) = n(A) + n(B) − n(A ∩ B): 70 = 34 + 46 − n(A ∩ B) ⇒ 70 = 80 − n(A ∩ B) ⇒ n(A ∩ B) = 80 − 70 = 10.",
+                explanationAm: "በቀመሩ መሠረት n(A ∪ B) = n(A) + n(B) − n(A ∩ B)፦ 70 = 34 + 46 − n(A ∩ B) ⇒ n(A ∩ B) = 80 − 70 = 10 ይሆናል።"
+            },
+            {
+                id: 28,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "There are 60 people attending a meeting. 42 of them drink tea and 27 drink coffee. If every person drinks at least one of the two drinks, how many people drink both tea and coffee?",
+                speechStem: "Question 28. There are 60 people attending a meeting. 42 of them drink tea and 27 drink coffee. If every person drinks at least one of the two drinks, how many people drink both tea and coffee?",
+                options: {
+                    A: "9",
+                    B: "18",
+                    C: "15",
+                    D: "33"
+                },
+                correct: "A",
+                explanationEn: "Since everyone drinks at least one drink, n(T ∪ C) = 60, n(T) = 42, and n(C) = 27. Using n(T ∪ C) = n(T) + n(C) − n(T ∩ C): 60 = 42 + 27 − n(T ∩ C) = 69 − n(T ∩ C) ⇒ n(T ∩ C) = 69 − 60 = 9.",
+                explanationAm: "ሁሉም ቢያንስ አንድ መጠጥ ስለሚወስዱ n(T ∪ C) = 60 ነው። 60 = 42 + 27 − n(T ∩ C) ⇒ n(T ∩ C) = 69 − 60 = 9 ሰዎች ሁለቱንም ይጠጣሉ።"
+            },
+            {
+                id: 29,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "A survey was conducted in a class of 100 children and it was found that 45 of them like Mathematics, 35 like Science, and 10 students like both subjects. How many students like neither of the subjects?",
+                speechStem: "Question 29. A survey was conducted in a class of 100 children and it was found that 45 like Mathematics, 35 like Science, and 10 like both subjects. How many students like neither of the subjects?",
+                options: {
+                    A: "70",
+                    B: "30",
+                    C: "100",
+                    D: "40"
+                },
+                correct: "B",
+                explanationEn: "First find those who like at least one subject: n(M ∪ S) = n(M) + n(S) − n(M ∩ S) = 45 + 35 − 10 = 70. Subtracting from the total 100 students gives 100 − 70 = 30 students who like neither subject.",
+                explanationAm: "ቢያንስ አንድ ትምህርት የሚወዱት n(M ∪ S) = 45 + 35 − 10 = 70 ናቸው። ከጠቅላላው 100 ተማሪ ስንቀንስ 100 − 70 = 30 ተማሪዎች ሁለቱንም አይወዱም።"
+            },
+            {
+                id: 30,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "In a survey of 200 students, 90 are members of the Nature club, 31 are members of the Mini-media club, and 21 are members of both clubs. How many students are members of <strong>only</strong> the Nature club?",
+                speechStem: "Question 30. In a survey of 200 students, 90 are members of the Nature club, 31 are members of the Mini-media club, and 21 are members of both clubs. How many students are members of only the Nature club?",
+                options: {
+                    A: "100",
+                    B: "10",
+                    C: "69",
+                    D: "90"
+                },
+                correct: "C",
+                explanationEn: "Of the 90 students in the Nature club, 21 are also in the Mini-media club. Subtracting the overlap gives those in ONLY the Nature club: n(N − M) = n(N) − n(N ∩ M) = 90 − 21 = 69 students.",
+                explanationAm: "በ Nature ክበብ ካሉት 90 ተማሪዎች 21 ቱ በ Mini-media ክበብም አሉ። በ Nature ክበብ ብቻ ያሉት 90 − 21 = 69 ተማሪዎች ናቸው።"
+            },
+
+            // ---------------- PART II: 10 WORKOUT ITEMS (MATCHING BUTTONS) ----------------
+            {
+                id: 31,
+                part: 2,
+                workoutNum: 1,
+                type: "Workout Matching",
+                stem: "<strong>Workout 1:</strong> Express in complete listing method: (a) positive factors of 18, (b) positive even numbers ≤ 16, and (c) D = {x | x² = 9}. Match the correct sets.",
+                speechStem: "Workout Item 1. Express in complete listing method: positive factors of 18, positive even numbers less than or equal to 16, and D equals x such that x squared equals 9. Select the matching sets.",
+                options: {
+                    A: "(a) {1, 2, 3, 6, 9, 18} ; (b) {2, 4, 6, 8, 10, 12, 14, 16} ; (c) {−3, 3}",
+                    B: "(a) {1, 2, 3, 6, 9, 18} ; (b) {0, 2, 4, ..., 16} ; (c) {3}",
+                    C: "(a) {2, 3, 6, 9} ; (b) {2, 4, 6, 8, 10, 12, 14} ; (c) {−3, 3}",
+                    D: "(a) {1, 3, 6, 18} ; (b) {2, 4, 6, 8, 10, 12, 14, 16} ; (c) {9}"
+                },
+                correct: "A",
+                explanationEn: "(a) Positive divisors of 18 are 1, 2, 3, 6, 9, and 18. (b) Positive even integers up to 16 are {2, 4, 6, 8, 10, 12, 14, 16}. (c) Solving x² = 9 gives both x = 3 and x = −3, so D = {−3, 3}.",
+                explanationAm: "(a) የ 18 አዎንታዊ አካፋዮች {1, 2, 3, 6, 9, 18} ናቸው። (b) ከ 16 የማያንሱ አዎንታዊ ኢቭን ቁጥሮች {2, 4, 6, 8, 10, 12, 14, 16} ናቸው። (c) x² = 9 ሲፈታ x = ±3 ስለሚሆን D = {−3, 3} ነው።"
+            },
+            {
+                id: 32,
+                part: 2,
+                workoutNum: 2,
+                type: "Workout Matching",
+                stem: "<strong>Workout 2:</strong> Express using set-builder notation: (a) {1, 3, 5, ..., 99} and (b) {1, 4, 9, ..., 81}. Match the exact set-builder descriptions.",
+                speechStem: "Workout Item 2. Express using set-builder notation: 1, 3, 5 up to 99, and 1, 4, 9 up to 81. Select the matching set-builder forms.",
+                options: {
+                    A: "(a) {2n | n ∈ ℕ, n < 50} ; (b) {x² | x ∈ ℕ, x < 9}",
+                    B: "(a) {x | x ∈ ℕ, x is even, x < 99} ; (b) {x² | x ∈ ℤ, x ≤ 81}",
+                    C: "(a) {x | x ∈ ℕ, x is odd and x < 100} ; (b) {x² | x ∈ ℕ and x ≤ 9}",
+                    D: "(a) {2n + 1 | n ∈ ℕ, n ≤ 49} ; (b) {2x | x ∈ ℕ, x ≤ 9}"
+                },
+                correct: "C",
+                explanationEn: "(a) {1, 3, 5, ..., 99} consists of all odd natural numbers less than 100: {x | x ∈ ℕ, x is odd and x < 100}. (b) {1, 4, 9, ..., 81} = {1², 2², 3², ..., 9²} is {x² | x ∈ ℕ and x ≤ 9}.",
+                explanationAm: "(a) {1, 3, 5, ..., 99} ከ 100 የሚያንሱ ጎዶሎ የተፈጥሮ ቁጥሮች ስብስብ ነው፦ {x | x ∈ ℕ, x is odd and x < 100}። (b) {1, 4, 9, ..., 81} ከ 1 እስከ 9 ያሉ የተፈጥሮ ቁጥሮች ስኩዌር ነው፦ {x² | x ∈ ℕ and x ≤ 9}።"
+            },
+            {
+                id: 33,
+                part: 2,
+                workoutNum: 3,
+                type: "Workout Matching",
+                stem: "<strong>Workout 3:</strong> Find all subsets and proper subsets of H = {3, 4, 5}. Match the total counts of subsets and proper subsets.",
+                speechStem: "Workout Item 3. Find all subsets and proper subsets of H equals 3, 4, 5. Match the total counts of subsets and proper subsets.",
+                options: {
+                    A: "6 subsets and 5 proper subsets",
+                    B: "8 subsets and 8 proper subsets",
+                    C: "8 subsets and 7 proper subsets",
+                    D: "4 subsets and 3 proper subsets"
+                },
+                correct: "C",
+                explanationEn: "Since n(H) = 3, there are 2³ = 8 subsets in total: ∅, {3}, {4}, {5}, {3, 4}, {3, 5}, {4, 5}, and {3, 4, 5}. Removing {3, 4, 5} leaves 2³ − 1 = 7 proper subsets.",
+                explanationAm: "n(H) = 3 ስለሆነ የንዑሳን ስብስቦች ብዛት 2³ = 8 ነው። የትክክለኛ ንዑሳን ስብስቦች ብዛት ደግሞ 2³ − 1 = 7 ነው።"
+            },
+            {
+                id: 34,
+                part: 2,
+                workoutNum: 4,
+                type: "Workout Matching",
+                stem: "<strong>Workout 4:</strong> Let A = {x | x is a positive factor of 12} and B = {x | x is a positive factor of 18}. Match A ∪ B, A ∩ B, A − B, and B − A.",
+                speechStem: "Workout Item 4. Let A be the positive factors of 12 and B be the positive factors of 18. Match A union B, A intersect B, A minus B, and B minus A.",
+                options: {
+                    A: "A ∪ B = {1,2,3,4,6,9,12,18}; A ∩ B = {1,2,3,6}; A − B = {4,12}; B − A = {9,18}",
+                    B: "A ∪ B = {1,2,3,6}; A ∩ B = {1,2,3,4,6,9,12,18}; A − B = {9,18}; B − A = {4,12}",
+                    C: "A ∪ B = {1,2,3,4,6,9,12,18}; A ∩ B = {2,6}; A − B = {4,12}; B − A = {9,18}",
+                    D: "A ∪ B = {1,2,3,4,6,8,12,18}; A ∩ B = {1,2,3,6}; A − B = {4}; B − A = {9}"
+                },
+                correct: "A",
+                explanationEn: "Factors of 12: A = {1, 2, 3, 4, 6, 12}; Factors of 18: B = {1, 2, 3, 6, 9, 18}. Thus A ∪ B = {1, 2, 3, 4, 6, 9, 12, 18}, A ∩ B = {1, 2, 3, 6}, A − B = {4, 12}, and B − A = {9, 18}.",
+                explanationAm: "የ 12 አካፋዮች A = {1, 2, 3, 4, 6, 12} እና የ 18 አካፋዮች B = {1, 2, 3, 6, 9, 18} ናቸው። ስለዚህ A ∪ B = {1,2,3,4,6,9,12,18}፣ A ∩ B = {1,2,3,6}፣ A − B = {4,12} እና B − A = {9,18} ይሆናሉ።"
+            },
+            {
+                id: 35,
+                part: 2,
+                workoutNum: 5,
+                type: "Workout Matching",
+                stem: "<strong>Workout 5:</strong> Let U = {1, 2, ..., 10}, A = {positive factors of 10 in U}, and B = {odd integers in U}. Match (A ∪ B)′ and A′ ∩ B′.",
+                speechStem: "Workout Item 5. Let U be 1 to 10, A be positive factors of 10 in U, and B be odd integers in U. Match A union B complement and A complement intersect B complement.",
+                options: {
+                    A: "(A ∪ B)′ = {2, 4, 6, 8, 10} and A′ ∩ B′ = {4, 6, 8}",
+                    B: "(A ∪ B)′ = {3, 4, 6, 7, 8, 9} and A′ ∩ B′ = {3, 4, 6, 7, 8, 9}",
+                    C: "(A ∪ B)′ = {4, 6, 8} and A′ ∩ B′ = {4, 6, 8} (De Morgan's Law verified)",
+                    D: "(A ∪ B)′ = ∅ and A′ ∩ B′ = {1, 5}"
+                },
+                correct: "C",
+                explanationEn: "Here A = {1, 2, 5, 10} and B = {1, 3, 5, 7, 9}. Thus A′ = {3, 4, 6, 7, 8, 9} and B′ = {2, 4, 6, 8, 10}. Since A ∪ B = {1, 2, 3, 5, 7, 9, 10}, both (A ∪ B)′ and A′ ∩ B′ equal {4, 6, 8}, verifying De Morgan's First Law.",
+                explanationAm: "A = {1, 2, 5, 10} እና B = {1, 3, 5, 7, 9} ሲሆኑ A ∪ B = {1, 2, 3, 5, 7, 9, 10} ነው። ሁለቱም (A ∪ B)′ እና A′ ∩ B′ እኩል {4, 6, 8} ይሆናሉ፤ ይህም የዲሞርጋንን ሕግ ያረጋግጣል።"
+            },
+            {
+                id: 36,
+                part: 2,
+                workoutNum: 6,
+                type: "Workout Matching",
+                stem: "<strong>Workout 6:</strong> Given A = {1, 2, 4, 5, 8} and B = {2, 3, 5, 7}, find A Δ B using both (A \\ B) ∪ (B \\ A) and (A ∪ B) \\ (A ∩ B).",
+                speechStem: "Workout Item 6. Given A equals 1, 2, 4, 5, 8 and B equals 2, 3, 5, 7, find the symmetric difference A delta B.",
+                options: {
+                    A: "{2, 5}",
+                    B: "{1, 3, 4, 7, 8}",
+                    C: "{1, 4, 8}",
+                    D: "{1, 2, 3, 4, 5, 7, 8}"
+                },
+                correct: "B",
+                explanationEn: "A \\ B = {1, 4, 8} and B \\ A = {3, 7}, so (A \\ B) ∪ (B \\ A) = {1, 3, 4, 7, 8}. Similarly, A ∪ B = {1, 2, 3, 4, 5, 7, 8} and A ∩ B = {2, 5}, so (A ∪ B) \\ (A ∩ B) = {1, 3, 4, 7, 8}.",
+                explanationAm: "A \\ B = {1, 4, 8} እና B \\ A = {3, 7} ስለሆኑ ውህዳቸው {1, 3, 4, 7, 8} ነው። እንዲሁም (A ∪ B) \\ (A ∩ B) = {1, 3, 4, 7, 8} ይሆናል።"
+            },
+            {
+                id: 37,
+                part: 2,
+                workoutNum: 7,
+                type: "Workout Matching",
+                stem: "<strong>Workout 7:</strong> Let A = {2, 4, 6, 7, 8, 9}, B = {1, 3, 5, 6, 10}, and C = {x ∈ ℤ | 3x + 6 = 0 or 2x + 6 = 0}. Match set C and (A ∪ B) ∪ C.",
+                speechStem: "Workout Item 7. Let A equals 2, 4, 6, 7, 8, 9, B equals 1, 3, 5, 6, 10, and C be the integers x where 3x plus 6 equals 0 or 2x plus 6 equals 0. Match C and A union B union C.",
+                options: {
+                    A: "C = {2, 3} ; (A ∪ B) ∪ C = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10}",
+                    B: "C = {−3, −2} ; (A ∪ B) ∪ C = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10}",
+                    C: "C = {−3, −2} ; (A ∪ B) ∪ C = {−3, −2, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10}",
+                    D: "C = {−2} ; (A ∪ B) ∪ C = {−2, 1, 2, ..., 10}"
+                },
+                correct: "C",
+                explanationEn: "Solving 3x + 6 = 0 gives x = −2, and 2x + 6 = 0 gives x = −3, so C = {−3, −2}. Since A ∪ B = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10}, (A ∪ B) ∪ C = A ∪ (B ∪ C) = {−3, −2, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10}.",
+                explanationAm: "3x + 6 = 0 ⇒ x = −2 እና 2x + 6 = 0 ⇒ x = −3 ስለሆኑ C = {−3, −2} ነው። ስለዚህ (A ∪ B) ∪ C = {−3, −2, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10} ይሆናል።"
+            },
+            {
+                id: 38,
+                part: 2,
+                workoutNum: 8,
+                type: "Workout Matching",
+                stem: "<strong>Workout 8:</strong> Given integer sets A = {3, 7, a²} and B = {2, 4, a + 1, a + b} with A ∩ B = {4, 7}, match the values of a, b, and A ∪ B.",
+                speechStem: "Workout Item 8. Given integer sets A equals 3, 7, a squared and B equals 2, 4, a plus 1, a plus b, with A intersect B equals 4, 7, match a, b, and A union B.",
+                options: {
+                    A: "a = 2, b = 5 ; A ∪ B = {2, 3, 4, 7}",
+                    B: "a = −2, b = 5 ; A ∪ B = {−2, 2, 3, 4, 7}",
+                    C: "a = 2, b = 9 ; A ∪ B = {1, 2, 3, 4, 7}",
+                    D: "a = −2, b = 9 ; A ∪ B = {−1, 2, 3, 4, 7}"
+                },
+                correct: "D",
+                explanationEn: "Since 4 ∈ A, a² = 4 ⇒ a = 2 or a = −2. Also 7 ∈ B, so either a + 1 = 7 or a + b = 7. If a = 2, then a + 1 = 3 and a + b = 7 ⇒ b = 5, giving A ∩ B = {3, 4, 7} (invalid). If a = −2, then a + 1 = −1 and a + b = 7 ⇒ −2 + b = 7 ⇒ b = 9, giving A = {3, 4, 7}, B = {−1, 2, 4, 7}, A ∩ B = {4, 7}, and A ∪ B = {−1, 2, 3, 4, 7}.",
+                explanationAm: "a² = 4 ስለሆነ a = 2 ወይም a = −2 ነው። a = −2 ሲሆን a + 1 = −1 ሲሆን 7 ን ለማግኘት a + b = 7 ⇒ −2 + b = 7 ⇒ b = 9 ይሆናል። ያኔ A ∩ B = {4, 7} ይሟላል፤ A ∪ B = {−1, 2, 3, 4, 7} ይሆናል።"
+            },
+            {
+                id: 39,
+                part: 2,
+                workoutNum: 9,
+                type: "Workout Matching",
+                stem: "<strong>Workout 9:</strong> Given A = {a, b, c}, B = {1, 2, 3}, and C = {3, 4}, find (B ∩ C) × A.",
+                speechStem: "Workout Item 9. Given A equals a, b, c, B equals 1, 2, 3, and C equals 3, 4, find B intersect C cross A.",
+                options: {
+                    A: "{(3, a), (3, b), (3, c)}",
+                    B: "{(a, 3), (b, 3), (c, 3)}",
+                    C: "{(1, a), (2, a), (3, a), (4, a)}",
+                    D: "{(3, 1), (3, 2), (3, 3), (3, 4)}"
+                },
+                correct: "A",
+                explanationEn: "First find B ∩ C = {3}. Then form all ordered pairs (x, y) where x ∈ {3} and y ∈ {a, b, c}: (B ∩ C) × A = {(3, a), (3, b), (3, c)}.",
+                explanationAm: "መጀመሪያ B ∩ C = {3} እናገኛለን። ከዚያ ከ {3} እና ከ {a, b, c} የሚጣመሩ ጥንዶች (B ∩ C) × A = {(3, a), (3, b), (3, c)} ናቸው።"
+            },
+            {
+                id: 40,
+                part: 2,
+                workoutNum: 10,
+                type: "Workout Matching",
+                stem: "<strong>Workout 10:</strong> In a survey of 200 students, 90 are in Nature club, 31 are in Mini-media club, and 21 are in both. Match: (a) either club, (b) neither club, and (c) only Mini-media club.",
+                speechStem: "Workout Item 10. In a survey of 200 students, 90 are in Nature club, 31 are in Mini-media club, and 21 are in both. Match the counts for either club, neither club, and only Mini-media club.",
+                options: {
+                    A: "(a) 121 ; (b) 79 ; (c) 21",
+                    B: "(a) 100 ; (b) 100 ; (c) 10",
+                    C: "(a) 100 ; (b) 100 ; (c) 69",
+                    D: "(a) 111 ; (b) 89 ; (c) 10"
+                },
+                correct: "B",
+                explanationEn: "(a) Either club: n(N ∪ M) = 90 + 31 − 21 = 100. (b) Neither club: 200 − 100 = 100. (c) Only Mini-media club: n(M − N) = 31 − 21 = 10.",
+                explanationAm: "(a) በሁለቱም ቢያንስ በአንዱ ያሉ፦ 90 + 31 − 21 = 100። (b) በሁለቱም የሌሉ፦ 200 − 100 = 100። (c) በ Mini-media ብቻ ያሉ፦ 31 − 21 = 10 ተማሪዎች ናቸው።"
+            }
+        ];
+
+        // =========================================================================
+        // APPLICATION STATE & STORAGE
+        // =========================================================================
+        let currentIndex = 0;
+        let userAnswers = new Array(quizData.length).fill(null);
+        let studentProfile = { name: "", id: "", section: "" };
+        let autoNarrate = true;
+        let selectedUKVoice = null;
+        let teacherRecords = JSON.parse(localStorage.getItem('yt_math_g9_u1_results') || '[]');
+
+        // =========================================================================
+        // DEDICATED BRITISH FEMALE NARRATOR (WEB SPEECH API)
+        // =========================================================================
+        function loadBritishFemaleVoice() {
+            if (!('speechSynthesis' in window)) return;
+            const voices = window.speechSynthesis.getVoices();
+            if (!voices.length) return;
+
+            const preferredUKFemaleVoices = [
+                'Google UK English Female',
+                'Microsoft Libby Online (Natural) - English (United Kingdom)',
+                'Microsoft Sonia Online (Natural) - English (United Kingdom)',
+                'Microsoft Hazel - English (United Kingdom)',
+                'Microsoft Susan - English (United Kingdom)',
+                'Serena',
+                'Kate',
+                'Stephanie'
+            ];
+
+            for (const name of preferredUKFemaleVoices) {
+                const found = voices.find(v => v.name.includes(name));
+                if (found) {
+                    selectedUKVoice = found;
+                    return;
+                }
+            }
+
+            selectedUKVoice =
+                voices.find(v => (v.lang === 'en-GB' || v.lang === 'en_GB') && /female|woman|libby|sonia|hazel|susan|kate|serena/i.test(v.name)) ||
+                voices.find(v => v.lang === 'en-GB' || v.lang === 'en_GB') ||
+                voices.find(v => v.lang.startsWith('en'));
+        }
+
+        if ('speechSynthesis' in window) {
+            loadBritishFemaleVoice();
+            window.speechSynthesis.onvoiceschanged = loadBritishFemaleVoice;
+        }
+
+        function speakText(text) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            if (!selectedUKVoice) loadBritishFemaleVoice();
+
+            const cleanText = text.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+            const utterance = new SpeechSynthesisUtterance(cleanText);
+            if (selectedUKVoice) {
+                utterance.voice = selectedUKVoice;
+            }
+            utterance.lang = 'en-GB';
+            utterance.rate = 0.96;
+            utterance.pitch = 1.08;
+
+            const btn = document.getElementById('narrateQuestionBtn');
+            if (btn) btn.classList.add('narrator-active');
+            utterance.onend = () => {
+                if (btn) btn.classList.remove('narrator-active');
+            };
+            utterance.onerror = () => {
+                if (btn) btn.classList.remove('narrator-active');
+            };
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function stopNarration() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            const btn = document.getElementById('narrateQuestionBtn');
+            if (btn) btn.classList.remove('narrator-active');
+        }
+
+        function toggleVoiceAuto() {
+            autoNarrate = !autoNarrate;
+            const icon = document.getElementById('voiceIcon');
+            const label = document.getElementById('voiceStatusText');
+            if (autoNarrate) {
+                icon.className = 'fa-solid fa-volume-high';
+                label.textContent = 'UK Narrator: ON';
+                showToast('British female voice narrator enabled.', 'info');
+            } else {
+                stopNarration();
+                icon.className = 'fa-solid fa-volume-xmark';
+                label.textContent = 'UK Narrator: OFF';
+                showToast('Voice narrator muted.', 'info');
+            }
+        }
+
+        function narrateCurrentQuestion() {
+            const q = quizData[currentIndex];
+            speakText(q.speechStem);
+        }
+
+        function narrateCurrentExplanation() {
+            const q = quizData[currentIndex];
+            const isCorrect = userAnswers[currentIndex] === q.correct;
+            const prefix = isCorrect
+                ? `Well done! Option ${q.correct} is correct. `
+                : `Not quite. The correct answer is Option ${q.correct}. `;
+            speakText(prefix + q.explanationEn);
+        }
+
+        function narrateFinalResult() {
+            const { totalScore, percentage } = calculateScores();
+            speakText(`Assessment complete for ${studentProfile.name}. You scored ${totalScore} out of 40, which is ${percentage} percent. You may now send your score report to your teacher.`);
+        }
+
+        // =========================================================================
+        // TOAST NOTIFICATION HELPER (NO alert() OR confirm())
+        // =========================================================================
+        let toastTimer = null;
+        function showToast(msg, type = 'info') {
+            const box = document.getElementById('toastBox');
+            const msgEl = document.getElementById('toastMessage');
+            const iconEl = document.getElementById('toastIcon');
+            msgEl.textContent = msg;
+            if (type === 'error') {
+                iconEl.className = 'fa-solid fa-circle-exclamation text-rose-400 mt-0.5';
+            } else if (type === 'success') {
+                iconEl.className = 'fa-solid fa-circle-check text-emerald-400 mt-0.5';
+            } else {
+                iconEl.className = 'fa-solid fa-circle-info text-brand-400 mt-0.5';
+            }
+            box.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => box.classList.add('hidden'), 4500);
+        }
+
+        function hideToast() {
+            document.getElementById('toastBox').classList.add('hidden');
+        }
+
+        // =========================================================================
+        // START QUIZ & IDENTIFICATION VALIDATION
+        // =========================================================================
+        function startQuiz() {
+            const nameVal = document.getElementById('studentNameInput').value.trim();
+            const idVal = document.getElementById('studentIdInput').value.trim();
+            const secVal = document.getElementById('studentSectionInput').value.trim() || 'Grade 9';
+
+            if (!nameVal || !idVal) {
+                showToast('Please enter both your Full Name and Student ID Number before starting.', 'error');
+                return;
+            }
+
+            studentProfile = { name: nameVal, id: idVal, section: secVal };
+            document.getElementById('displayStudentName').textContent = nameVal;
+            document.getElementById('displayStudentId').textContent = idVal;
+
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+
+            buildPalettes();
+            renderQuestion(0);
+
+            if (autoNarrate) {
+                speakText(`Welcome ${nameVal}. Let us begin the Grade 9 Mathematics Unit 1 Assessment on Further on Sets. ` + quizData[0].speechStem);
+            }
+        }
+
+        // =========================================================================
+        // RENDER QUESTION, CLICKABLE OPTIONS/MATCHING BUTTONS & INSTANT FEEDBACK
+        // =========================================================================
+        function renderQuestion(index) {
+            currentIndex = index;
+            const q = quizData[index];
+            const chosen = userAnswers[index];
+
+            const partBadge = document.getElementById('partBadge');
+            if (q.part === 1) {
+                partBadge.textContent = 'Part I: Multiple Choice (1–30)';
+                partBadge.className = 'px-3 py-1 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-brand-100 text-brand-800';
+                document.getElementById('questionTypeHint').textContent = 'Select one correct option below (Irreversible)';
+            } else {
+                partBadge.textContent = 'Part II: Workout Matching (31–40)';
+                partBadge.className = 'px-3 py-1 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-indigo-100 text-indigo-800';
+                document.getElementById('questionTypeHint').textContent = 'Solve the workout and click the matching option button (Irreversible)';
+            }
+
+            document.getElementById('questionCounterBadge').textContent = `Item ${index + 1} of ${quizData.length}`;
+            document.getElementById('questionStem').innerHTML = q.part === 1
+                ? `<span class="text-brand-700 mr-1">${q.id}.</span> ${q.stem}`
+                : q.stem;
+
+            const answeredCount = userAnswers.filter(a => a !== null).length;
+            const { totalScore } = calculateScores();
+            document.getElementById('liveScoreDisplay').textContent = totalScore;
+            document.getElementById('answeredCountDisplay').textContent = answeredCount;
+            document.getElementById('progressBarFill').style.width = `${((index + 1) / quizData.length) * 100}%`;
+
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+
+            container.className = q.part === 2
+                ? 'grid grid-cols-1 sm:grid-cols-2 gap-3'
+                : 'grid grid-cols-1 gap-3';
+
+            ['A', 'B', 'C', 'D'].forEach(letter => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.disabled = chosen !== null; // Irreversible once clicked
+
+                let baseClasses = 'w-full text-left p-4 rounded-2xl border-2 transition flex items-center justify-between gap-3 ';
+                let badgeClasses = 'w-8 h-8 rounded-xl flex items-center justify-center font-extrabold text-sm shrink-0 ';
+                let statusIcon = '';
+
+                if (chosen === null) {
+                    baseClasses += q.part === 2
+                        ? 'bg-indigo-50/40 border-indigo-200 hover:border-indigo-500 hover:bg-indigo-50 cursor-pointer shadow-xs'
+                        : 'bg-white border-slate-200 hover:border-brand-500 hover:bg-brand-50/40 cursor-pointer shadow-xs';
+                    badgeClasses += q.part === 2
+                        ? 'bg-indigo-100 text-indigo-800'
+                        : 'bg-slate-100 text-slate-700';
+                } else {
+                    btn.classList.add('cursor-not-allowed');
+                    if (letter === q.correct) {
+                        baseClasses += 'bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold shadow-sm';
+                        badgeClasses += 'bg-emerald-600 text-white';
+                        statusIcon = '<span class="text-xs font-extrabold uppercase px-2.5 py-1 rounded-lg bg-emerald-600 text-white shrink-0 flex items-center gap-1"><i class="fa-solid fa-check"></i> Correct</span>';
+                    } else if (letter === chosen && chosen !== q.correct) {
+                        baseClasses += 'bg-rose-50 border-rose-500 text-rose-950 font-semibold';
+                        badgeClasses += 'bg-rose-600 text-white';
+                        statusIcon = '<span class="text-xs font-extrabold uppercase px-2.5 py-1 rounded-lg bg-rose-600 text-white shrink-0 flex items-center gap-1"><i class="fa-solid fa-xmark"></i> Your Choice</span>';
+                    } else {
+                        baseClasses += 'bg-slate-50 border-slate-200 text-slate-400 opacity-75';
+                        badgeClasses += 'bg-slate-200 text-slate-500';
+                    }
+                }
+
+                btn.className = baseClasses;
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="${badgeClasses}">${letter}</span>
+                        <span class="text-sm sm:text-base leading-snug">${q.options[letter]}</span>
+                    </div>
+                    ${statusIcon}
+                `;
+
+                if (chosen === null) {
+                    btn.onclick = () => selectAnswer(letter);
+                }
+                container.appendChild(btn);
+            });
+
+            const feedbackBox = document.getElementById('feedbackBox');
+            if (chosen !== null) {
+                const isCorrect = chosen === q.correct;
+                feedbackBox.classList.remove('hidden', 'bg-emerald-50/80', 'border-emerald-300', 'bg-rose-50/80', 'border-rose-300');
+                const banner = document.getElementById('feedbackBanner');
+
+                if (isCorrect) {
+                    feedbackBox.classList.add('bg-emerald-50/80', 'border-emerald-300');
+                    banner.className = 'flex items-center gap-2.5 font-extrabold text-base sm:text-lg text-emerald-800';
+                    banner.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 text-xl"></i> <span>Correct! Option ${q.correct} is right. (Answer Locked)</span>`;
+                } else {
+                    feedbackBox.classList.add('bg-rose-50/80', 'border-rose-300');
+                    banner.className = 'flex items-center gap-2.5 font-extrabold text-base sm:text-lg text-rose-800';
+                    banner.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 text-xl"></i> <span>Wrong Answer (You picked ${chosen}). Correct Answer: Option ${q.correct}. (Answer Locked)</span>`;
+                }
+
+                document.getElementById('explanationEn').innerHTML = q.explanationEn;
+                document.getElementById('explanationAm').innerHTML = q.explanationAm;
+            } else {
+                feedbackBox.classList.add('hidden');
+            }
+
+            document.getElementById('backBtn').disabled = index === 0;
+            const nextBtn = document.getElementById('nextSkipBtn');
+            const nextLabel = document.getElementById('nextSkipLabel');
+            if (index === quizData.length - 1) {
+                nextBtn.disabled = true;
+                nextBtn.classList.add('opacity-40', 'cursor-not-allowed');
+                nextLabel.textContent = 'End of Quiz';
+            } else {
+                nextBtn.disabled = false;
+                nextBtn.classList.remove('opacity-40', 'cursor-not-allowed');
+                nextLabel.textContent = chosen === null ? 'Jump Next / Skip' : 'Jump Next';
+            }
+
+            updatePaletteHighlights();
+        }
+
+        function selectAnswer(letter) {
+            if (userAnswers[currentIndex] !== null) return;
+            userAnswers[currentIndex] = letter;
+            renderQuestion(currentIndex);
+            if (autoNarrate) {
+                narrateCurrentExplanation();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                stopNarration();
+                renderQuestion(currentIndex - 1);
+                if (autoNarrate && userAnswers[currentIndex] === null) {
+                    narrateCurrentQuestion();
+                }
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIndex < quizData.length - 1) {
+                stopNarration();
+                renderQuestion(currentIndex + 1);
+                if (autoNarrate && userAnswers[currentIndex] === null) {
+                    narrateCurrentQuestion();
+                }
+            }
+        }
+
+        function jumpToQuestion(idx) {
+            stopNarration();
+            renderQuestion(idx);
+            if (autoNarrate && userAnswers[idx] === null) {
+                narrateCurrentQuestion();
+            }
+        }
+
+        // =========================================================================
+        // QUESTION NAVIGATOR PALETTE
+        // =========================================================================
+        function buildPalettes() {
+            const mcqPal = document.getElementById('mcqPalette');
+            const workPal = document.getElementById('workoutPalette');
+            mcqPal.innerHTML = '';
+            workPal.innerHTML = '';
+
+            quizData.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = `pal-btn-${idx}`;
+                btn.textContent = q.part === 1 ? q.id : `W${q.workoutNum}`;
+                btn.onclick = () => jumpToQuestion(idx);
+                if (q.part === 1) {
+                    mcqPal.appendChild(btn);
+                } else {
+                    workPal.appendChild(btn);
+                }
+            });
+            updatePaletteHighlights();
+        }
+
+        function updatePaletteHighlights() {
+            quizData.forEach((q, idx) => {
+                const btn = document.getElementById(`pal-btn-${idx}`);
+                if (!btn) return;
+                const ans = userAnswers[idx];
+                let cls = 'h-8 rounded-lg text-xs font-bold transition flex items-center justify-center ';
+
+                if (idx === currentIndex) {
+                    cls += 'ring-2 ring-brand-600 ring-offset-1 ';
+                }
+
+                if (ans === null) {
+                    cls += idx === currentIndex
+                        ? 'bg-brand-600 text-white'
+                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200';
+                } else if (ans === q.correct) {
+                    cls += 'bg-emerald-500 text-white';
+                } else {
+                    cls += 'bg-rose-500 text-white';
+                }
+                btn.className = cls;
+            });
+        }
+
+        // =========================================================================
+        // AUTO-GRADING, SUBMISSION, EMAIL & TEACHER DASHBOARD
+        // =========================================================================
+        function calculateScores() {
+            let mcqScore = 0;
+            let workoutScore = 0;
+
+            quizData.forEach((q, idx) => {
+                if (userAnswers[idx] === q.correct) {
+                    if (q.part === 1) mcqScore++;
+                    else workoutScore++;
+                }
+            });
+
+            const totalScore = mcqScore + workoutScore;
+            const percentage = Math.round((totalScore / quizData.length) * 100);
+            return { mcqScore, workoutScore, totalScore, percentage };
+        }
+
+        function confirmAndSubmitQuiz() {
+            const unanswered = userAnswers.filter(a => a === null).length;
+            if (unanswered > 0) {
+                const firstUnanswered = userAnswers.findIndex(a => a === null);
+                showToast(`You have ${unanswered} unanswered item(s). Jumping to Item ${firstUnanswered + 1}—or click Submit again to submit now.`, 'error');
+                const submitBtn = document.getElementById('submitQuizBtn');
+                if (submitBtn.dataset.warned === 'true') {
+                    submitBtn.dataset.warned = 'false';
+                    finalizeSubmission();
+                } else {
+                    submitBtn.dataset.warned = 'true';
+                    jumpToQuestion(firstUnanswered);
+                    setTimeout(() => { submitBtn.dataset.warned = 'false'; }, 6000);
+                }
+                return;
+            }
+            finalizeSubmission();
+        }
+
+        function finalizeSubmission() {
+            stopNarration();
+            const { mcqScore, workoutScore, totalScore, percentage } = calculateScores();
+            const timestamp = new Date().toLocaleString();
+
+            const record = {
+                name: studentProfile.name,
+                id: studentProfile.id,
+                section: studentProfile.section,
+                mcqScore,
+                workoutScore,
+                totalScore,
+                percentage,
+                timestamp
+            };
+            teacherRecords.unshift(record);
+            localStorage.setItem('yt_math_g9_u1_results', JSON.stringify(teacherRecords));
+
+            document.getElementById('resStudentName').textContent = studentProfile.name;
+            document.getElementById('resStudentId').textContent = studentProfile.id;
+            document.getElementById('resStudentSection').textContent = studentProfile.section;
+
+            document.getElementById('resTotalScore').textContent = `${totalScore} / 40`;
+            document.getElementById('resPercentage').textContent = `${percentage}%`;
+            document.getElementById('resMcqScore').textContent = `${mcqScore} / 30`;
+            document.getElementById('resWorkoutScore').textContent = `${workoutScore} / 10`;
+
+            let remark = '';
+            if (percentage >= 90) remark = 'Outstanding Mastery! Excellent grasp of Unit 1: Further on Sets.';
+            else if (percentage >= 75) remark = 'Very Good Work! Strong understanding of set operations and Venn diagrams.';
+            else if (percentage >= 50) remark = 'Satisfactory Pass. Review the bilingual explanations for missed items.';
+            else remark = 'Needs Additional Practice. Carefully read the elaborated English & Amharic explanations below.';
+            document.getElementById('resGradeRemark').textContent = remark;
+
+            const reportText = generatePlainReportText(record);
+            const subject = encodeURIComponent(`Grade 9 Math Unit 1 Score - ${studentProfile.name} (ID: ${studentProfile.id}) - ${totalScore}/40 (${percentage}%)`);
+            const body = encodeURIComponent(reportText);
+            document.getElementById('mailtoTeacherBtn').href = `mailto:mesayferedegn2@gmail.com?subject=${subject}&body=${body}`;
+
+            renderFullReview();
+
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (autoNarrate) {
+                narrateFinalResult();
+            }
+        }
+
+        function generatePlainReportText(rec) {
+            const lines = [
+                "YT TUTORIAL CENTER FOR KIDS - OFFICIAL ASSESSMENT REPORT",
+                "Subject: Grade 9 Mathematics — Unit 1: Further on Sets",
+                "Contact: 0938017837",
+                "------------------------------------------------------------",
+                `Student Full Name : ${rec.name}`,
+                `Student ID Number : ${rec.id}`,
+                `Grade & Section   : ${rec.section}`,
+                `Submission Time   : ${rec.timestamp}`,
+                "------------------------------------------------------------",
+                `Part I (Multiple-Choice) : ${rec.mcqScore} / 30`,
+                `Part II (Workout Items)  : ${rec.workoutScore} / 10`,
+                `TOTAL SCORE              : ${rec.totalScore} / 40 (${rec.percentage}%)`,
+                "------------------------------------------------------------",
+                "Item-by-Item Response Summary:"
+            ];
+
+            quizData.forEach((q, idx) => {
+                const ans = userAnswers[idx] || "Skipped";
+                const status = ans === q.correct ? "CORRECT" : `WRONG (Correct: ${q.correct})`;
+                const label = q.part === 1 ? `Q${q.id}` : `Workout ${q.workoutNum}`;
+                lines.push(`${label}: Selected [${ans}] -> ${status}`);
+            });
+
+            return lines.join("\n");
+        }
+
+        function copyScoreReport() {
+            const { mcqScore, workoutScore, totalScore, percentage } = calculateScores();
+            const text = generatePlainReportText({
+                name: studentProfile.name,
+                id: studentProfile.id,
+                section: studentProfile.section,
+                mcqScore,
+                workoutScore,
+                totalScore,
+                percentage,
+                timestamp: new Date().toLocaleString()
+            });
+
+            const helper = document.getElementById('clipboardHelper');
+            helper.value = text;
+            helper.select();
+            try {
+                document.execCommand('copy');
+                showToast('Score report copied to clipboard! Ready to paste into email.', 'success');
+            } catch (e) {
+                showToast('Unable to auto-copy. Please use Send Score via Email.', 'error');
+            }
+        }
+
+        function renderFullReview() {
+            const list = document.getElementById('fullReviewList');
+            list.innerHTML = '';
+
+            quizData.forEach((q, idx) => {
+                const chosen = userAnswers[idx];
+                const isCorrect = chosen === q.correct;
+                const badge = isCorrect
+                    ? `<span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-emerald-100 text-emerald-800">Correct (${chosen})</span>`
+                    : `<span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-rose-100 text-rose-800">${chosen ? 'Selected: ' + chosen : 'Skipped'} | Correct: ${q.correct}</span>`;
+
+                const card = document.createElement('div');
+                card.className = `p-4 rounded-2xl border ${isCorrect ? 'border-emerald-200 bg-emerald-50/30' : 'border-rose-200 bg-rose-50/30'} space-y-2`;
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold uppercase text-slate-500">${q.part === 1 ? 'Part I • Item ' + q.id : 'Part II • Workout ' + q.workoutNum}</span>
+                        ${badge}
+                    </div>
+                    <p class="font-bold text-sm sm:text-base text-slate-900">${q.stem}</p>
+                    <p class="text-xs sm:text-sm text-brand-900 bg-white p-2.5 rounded-xl border border-slate-200"><strong>Correct Option (${q.correct}):</strong> ${q.options[q.correct]}</p>
+                    <div class="text-xs sm:text-sm text-slate-700 space-y-1.5 pt-1">
+                        <p><strong class="text-brand-800">EN:</strong> ${q.explanationEn}</p>
+                        <p><strong class="text-emerald-800">አማርኛ:</strong> ${q.explanationAm}</p>
+                    </div>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        function resetForNewStudent() {
+            stopNarration();
+            userAnswers = new Array(quizData.length).fill(null);
+            currentIndex = 0;
+            document.getElementById('studentNameInput').value = '';
+            document.getElementById('studentIdInput').value = '';
+            document.getElementById('resultScreen').classList.add('hidden');
+            document.getElementById('startScreen').classList.remove('hidden');
+        }
+
+        // =========================================================================
+        // TEACHER DASHBOARD MODAL
+        // =========================================================================
+        function openTeacherModal() {
+            renderTeacherDashboard();
+            document.getElementById('teacherModal').classList.remove('hidden');
+        }
+
+        function closeTeacherModal() {
+            document.getElementById('teacherModal').classList.add('hidden');
+        }
+
+        function renderTeacherDashboard() {
+            const tbody = document.getElementById('teacherTableBody');
+            tbody.innerHTML = '';
+
+            document.getElementById('dashTotalStudents').textContent = teacherRecords.length;
+
+            if (teacherRecords.length === 0) {
+                document.getElementById('dashAvgScore').textContent = '0%';
+                document.getElementById('dashHighScore').textContent = '0 / 40';
+                tbody.innerHTML = `<tr><td colspan="8" class="py-6 px-4 text-center text-slate-500">No student submissions recorded yet. Complete the assessment to populate the dashboard.</td></tr>`;
+                return;
+            }
+
+            const avg = Math.round(teacherRecords.reduce((acc, r) => acc + r.percentage, 0) / teacherRecords.length);
+            const high = Math.max(...teacherRecords.map(r => r.totalScore));
+            document.getElementById('dashAvgScore').textContent = `${avg}%`;
+            document.getElementById('dashHighScore').textContent = `${high} / 40`;
+
+            teacherRecords.forEach(r => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50';
+                tr.innerHTML = `
+                    <td class="py-3 px-4 font-bold text-slate-900">${r.name}</td>
+                    <td class="py-3 px-4 font-medium text-slate-700">${r.id}</td>
+                    <td class="py-3 px-4 text-slate-600">${r.section}</td>
+                    <td class="py-3 px-4 font-semibold">${r.mcqScore} / 30</td>
+                    <td class="py-3 px-4 font-semibold">${r.workoutScore} / 10</td>
+                    <td class="py-3 px-4 font-extrabold text-brand-700">${r.totalScore} / 40</td>
+                    <td class="py-3 px-4 font-bold ${r.percentage >= 50 ? 'text-emerald-700' : 'text-rose-700'}">${r.percentage}%</td>
+                    <td class="py-3 px-4 text-xs text-slate-500">${r.timestamp}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function exportAllResultsCSV() {
+            if (!teacherRecords.length) {
+                showToast('No results available to export yet.', 'error');
+                return;
+            }
+            const headers = ['Full Name', 'Student ID', 'Section', 'Part I (30)', 'Part II (10)', 'Total (40)', 'Percentage', 'Timestamp'];
+            const rows = teacherRecords.map(r => [
+                `"${r.name.replace(/"/g, '""')}"`,
+                `"${r.id.replace(/"/g, '""')}"`,
+                `"${r.section.replace(/"/g, '""')}"`,
+                r.mcqScore,
+                r.workoutScore,
+                r.totalScore,
+                `${r.percentage}%`,
+                `"${r.timestamp}"`
+            ].join(','));
+
+            const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows].join('\n');
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement('a');
+            link.setAttribute('href', encodedUri);
+            link.setAttribute('download', 'Grade_9_Math_Unit_1_Teacher_Results.csv');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('CSV report downloaded.', 'success');
+        }
+    </script>
+</body>
+</html>
